@@ -1,66 +1,45 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DEFEM Real — Calendário 2027 & Diretoria</title>
-  <meta name="description" content="Portal oficial da Diretoria do DEFEM Real — Calendário de Atividades 2027, Aniversariantes e Composição da Diretoria." />
-
-  <!-- Google Fonts: Cormorant Garamond (editorial/floral) + Plus Jakarta Sans (leitura limpa) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEFEM Real — Calendário 2027 e Diretoria</title>
+  <link rel="icon" type="image/jpeg" href="logo-defem.jpeg">
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
           },
           colors: {
             defem: {
               primary: '#7C4DFF',
               secondary: '#8E54E9',
-              deep: '#5E35B1',
               lavender: '#F5F0FF',
-              lilac: '#EBE1FF',
-              surface: '#FAF8FF',
-              ink: '#2D233C',
-              muted: '#645878',
-              gold: '#D4AF37',
-              rose: '#E89AB8',
+              lilac: '#E5DAFF',
+              text: '#221C35',
+              muted: '#685F82',
             }
-          },
-          boxShadow: {
-            soft: '0 10px 30px -10px rgba(124, 77, 255, 0.14)',
-            card: '0 4px 20px -2px rgba(45, 35, 60, 0.06)',
           }
         }
       }
-    };
+    }
   </script>
-
   <style>
-    /* Ajustes finos de estética floral e barras de rolagem suaves */
     body {
       background-color: #FAF8FF;
-      color: #2D233C;
-      overflow-x: hidden;
+      color: #221C35;
+      scroll-behavior: smooth;
     }
-
-    .floral-bg {
-      background-image:
-        radial-gradient(circle at 12% 18%, rgba(124, 77, 255, 0.09) 0%, transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(232, 154, 184, 0.14) 0%, transparent 38%),
-        radial-gradient(circle at 75% 85%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
-        linear-gradient(180deg, #FFFFFF 0%, #F5F0FF 100%);
+    .hero-gradient {
+      background: radial-gradient(circle at top center, #EFE8FF 0%, #F7F3FF 55%, #FAF8FF 100%);
     }
-
-    /* Ocultar scrollbar horizontal nas pílulas de meses mantendo o deslize no mobile */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -68,1002 +47,649 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .animate-fade-up {
-      animation: fadeSlideUp 0.35s ease-out forwards;
-    }
   </style>
 </head>
-<body class="antialiased selection:bg-defem-primary/20 selection:text-defem-deep">
+<body class="antialiased selection:bg-defem-lilac selection:text-defem-primary">
 
-  <!-- Toast Flutuante de Confirmação (Substitui alert()) -->
-  <div id="toast" role="status" aria-live="polite"
-       class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-    <div class="flex items-center gap-2.5 bg-defem-ink text-white px-5 py-3 rounded-full shadow-xl border border-defem-primary/30 text-sm font-medium">
-      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-      <span id="toast-message">Copiado para o WhatsApp!</span>
-    </div>
-  </div>
-
-  <!-- Barra de Navegação Fixa -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-defem-lilac/80 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <!-- Marca compacta no menu -->
+  <!-- Navegação Superior Compacta -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-defem-lilac/70">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
       <a href="#topo" class="flex items-center gap-2.5 group focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-defem-lavender border border-defem-lilac flex items-center justify-center group-hover:scale-105 transition-transform">
-          <!-- Mini SVG floral lilás -->
-          <svg class="w-6 h-6 text-defem-primary" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M38 14c4 5 5 11 3 16 2 2 3 4 1 6-2 2-3 3-3 5 0 3-3 5-7 5-4 0-6 2-7 6" />
-            <path d="M27 44c0-9 2-18 6-27" />
-            <path d="M33 17c-3-4-1-9 2-10 3 1 5 6 2 10z" />
-            <path d="M30 28c-6-2-9-6-8-10 5 0 8 4 8 10z" />
-            <path d="M28 36c-7-1-11-4-11-8 5-1 9 2 11 8z" />
-            <path d="M31 32c5-4 10-5 13-2-2 4-7 5-13 2z" />
+        <img src="logo-defem.jpeg" alt="Logo Defem Real" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="h-9 w-auto object-contain rounded">
+        <div class="hidden h-9 w-9 rounded-full bg-defem-lavender border border-defem-lilac flex items-center justify-center text-defem-primary">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3c2 3 2 7 0 10-2-3-2-7 0-10z"/><path d="M12 13c-4-1-7-4-7-7 4 0 7 3 7 7z"/><path d="M12 13c4-1 7-4 7-7-4 0-7 3-7 7z"/><path d="M12 13v8"/>
           </svg>
         </div>
         <div class="leading-tight">
-          <span class="font-serif text-xl font-bold tracking-wide text-defem-primary block">DEFEM Real</span>
-          <span class="text-[11px] font-medium text-defem-muted hidden sm:block">Portal da Diretoria • 2027</span>
+          <span class="font-serif text-lg font-bold tracking-wide text-defem-primary block">DEFEM Real</span>
+          <span class="text-[10px] font-medium text-defem-muted hidden sm:block">Portal da Diretoria • 2027</span>
         </div>
       </a>
 
-      <!-- Links de Navegação -->
-      <nav aria-label="Navegação Principal" class="flex items-center gap-1 sm:gap-2">
-        <a href="#calendario"
-           class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-defem-ink hover:text-defem-primary hover:bg-defem-lavender transition-colors">
-          Calendário 2027
-        </a>
-        <a href="#aniversariantes"
-           class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-defem-ink hover:text-defem-primary hover:bg-defem-lavender transition-colors flex items-center gap-1.5">
-          <span>Aniversariantes</span>
-          <span id="nav-bday-badge" class="hidden sm:inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-defem-primary/15 text-defem-primary">0</span>
-        </a>
-        <a href="#diretoria"
-           class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-defem-ink hover:text-defem-primary hover:bg-defem-lavender transition-colors">
-          Diretoria
-        </a>
+      <nav aria-label="Navegação Principal" class="flex items-center gap-1">
+        <a href="#calendario" class="px-2.5 py-1 rounded-full text-xs font-semibold text-defem-muted hover:text-defem-primary hover:bg-defem-lavender transition-colors">Calendário</a>
+        <a href="#aniversariantes" class="px-2.5 py-1 rounded-full text-xs font-semibold text-defem-muted hover:text-defem-primary hover:bg-defem-lavender transition-colors">Aniversários</a>
+        <a href="#diretoria" class="px-2.5 py-1 rounded-full text-xs font-semibold text-defem-muted hover:text-defem-primary hover:bg-defem-lavender transition-colors">Diretoria</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero / Cabeçalho Institucional Oficial -->
-  <section id="topo" class="floral-bg border-b border-defem-lilac/70 pt-8 pb-10 sm:pt-12 sm:pb-14 px-4 sm:px-6">
-    <div class="max-w-4xl mx-auto text-center">
-
-      <!-- Emblema SVG inspirado fielmente na Logo Oficial DEFEM Real -->
-      <div class="inline-flex flex-col items-center justify-center mb-4">
-        <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white/90 shadow-soft border border-defem-lilac flex items-center justify-center p-3">
-          <svg class="w-full h-full text-defem-primary" viewBox="0 0 140 130" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo DEFEM Real - Perfil feminino delicado com ramo floral lilás">
-            <!-- Perfil feminino delicado em linha fina -->
-            <path d="M88 22C93 30 94 39 91 46C90 49 94 53 95 56C96 58 92 60 91 61C92 63 92 65 90 66C90 70 88 75 82 77C74 79 66 78 63 85C61 89 61 94 62 99"
-                  stroke="#7C4DFF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Linha interna suave do rosto/cabelo -->
-            <path d="M68 49C76 47 84 41 90 31" stroke="#8E54E9" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M65 55C74 53 81 48 87 40" stroke="#8E54E9" stroke-width="1.3" stroke-linecap="round"/>
-
-            <!-- Caule principal da rosa/ramo -->
-            <path d="M55 88C54 67 57 46 64 26" stroke="#7C4DFF" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M50 85C48 73 48 61 50 49" stroke="#8E54E9" stroke-width="1.35" stroke-linecap="round"/>
-
-            <!-- Botão de Rosa no topo -->
-            <path d="M64 26C58 22 57 14 62 9C65 12 66 17 64 26Z" stroke="#7C4DFF" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M64 26C70 22 72 14 67 9C64 12 63 17 64 26Z" stroke="#7C4DFF" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M61 12C63 8 66 8 68 12" stroke="#8E54E9" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M60 25C58 27 57 29 58 30M68 25C70 27 71 29 70 30" stroke="#7C4DFF" stroke-width="1.3" stroke-linecap="round"/>
-
-            <!-- Folhas delicadas à esquerda e direita -->
-            <path d="M57 48C48 44 45 36 51 30C57 34 59 41 57 48Z" stroke="#7C4DFF" stroke-width="1.45" stroke-linejoin="round"/>
-            <path d="M51 30C53 37 55 42 57 48" stroke="#8E54E9" stroke-width="1.1"/>
-
-            <path d="M60 43C67 35 76 32 81 36C78 43 70 46 60 43Z" stroke="#7C4DFF" stroke-width="1.45" stroke-linejoin="round"/>
-            <path d="M81 36C74 39 67 41 60 43" stroke="#8E54E9" stroke-width="1.1"/>
-
-            <path d="M55 62C47 57 45 50 49 45C54 49 56 55 55 62Z" stroke="#7C4DFF" stroke-width="1.4" stroke-linejoin="round"/>
-
-            <path d="M56 62C64 56 73 55 78 60C73 66 64 67 56 62Z" stroke="#7C4DFF" stroke-width="1.45" stroke-linejoin="round"/>
-            <path d="M78 60C70 61 63 62 56 62" stroke="#8E54E9" stroke-width="1.1"/>
-
-            <!-- Raminho lateral esquerdo -->
-            <path d="M49 69C41 65 35 64 31 66C36 69 42 70 49 69Z" stroke="#8E54E9" stroke-width="1.35" stroke-linejoin="round"/>
-            <path d="M49 63C43 58 41 53 43 49C47 52 49 57 49 63Z" stroke="#8E54E9" stroke-width="1.35" stroke-linejoin="round"/>
-            <path d="M54 73C60 70 66 70 69 73C65 76 59 76 54 73Z" stroke="#8E54E9" stroke-width="1.35" stroke-linejoin="round"/>
-          </svg>
-        </div>
+  <!-- Topo / Hero Institucional com Logo Circular como antes -->
+  <section id="topo" class="hero-gradient border-b border-defem-lilac/60 py-8 sm:py-10 px-4">
+    <div class="max-w-3xl mx-auto text-center">
+      <!-- Medalhão Circular da Logo no Topo -->
+      <div class="w-24 h-24 mx-auto mb-3 rounded-full bg-white border border-defem-lilac/90 shadow-sm flex items-center justify-center overflow-hidden p-2">
+        <img src="logo-defem.jpeg" alt="Logo Defem Real"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+             class="w-full h-full object-contain">
+        <svg style="display:none;" class="w-14 h-14 text-defem-primary" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M38 14c4 5 5 11 3 16 2 2 3 4 1 6-2 2-3 3-3 5 0 3-3 5-7 5-4 0-6 2-7 6" />
+          <path d="M27 44c0-9 2-18 6-27" />
+          <path d="M33 17c-3-4-1-9 2-10 3 1 5 6 2 10z" />
+          <path d="M30 28c-6-2-9-6-8-10 5 0 8 4 8 10z" />
+          <path d="M28 36c-7-1-11-4-11-8 5-1 9 2 11 8z" />
+          <path d="M31 32c5-4 10-5 13-2-2 4-7 5-13 2z" />
+        </svg>
       </div>
 
-      <!-- Título Oficial -->
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-defem-primary">
+      <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-defem-primary tracking-tight">
         Defem Real
       </h1>
-
-      <!-- Subtítulo Institucional -->
-      <p class="mt-2 text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.18em] text-defem-ink/90">
-        Discípulas Cooperantes. Mulheres Transbordantes.
+      <p class="mt-2 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-defem-text">
+        DISCÍPULAS COOPERANTES. MULHERES TRANSBORDANTES.
       </p>
 
-      <!-- Divisa Bíblica em Destaque -->
-      <div class="mt-5 max-w-2xl mx-auto bg-white/85 backdrop-blur-sm border border-defem-lilac rounded-2xl px-5 py-4 shadow-soft relative overflow-hidden">
-        <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-defem-primary via-defem-rose to-defem-gold"></div>
-        <p class="font-serif italic text-xl sm:text-2xl text-defem-ink font-medium leading-snug">
+      <!-- Cartão da Divisa -->
+      <div class="mt-5 max-w-xl mx-auto bg-white rounded-2xl border border-defem-lilac/80 shadow-sm px-5 py-3.5 relative overflow-hidden">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-defem-primary via-purple-400 to-amber-400"></div>
+        <p class="font-serif italic text-lg sm:text-xl text-defem-text">
           “Pois nós somos cooperadores de Deus.”
         </p>
-        <p class="mt-1 text-xs sm:text-sm font-bold uppercase tracking-wider text-defem-primary">
-          1 Coríntios 3.9 • Departamento Feminino
+        <p class="mt-1 text-[11px] font-bold tracking-[0.16em] uppercase text-defem-primary">
+          1 CORÍNTIOS 3.9 • DEPARTAMENTO FEMININO
         </p>
       </div>
 
-      <!-- Resumo Rápido de Indicadores -->
-      <div class="mt-6 grid grid-cols-3 gap-2.5 sm:gap-4 max-w-xl mx-auto">
-        <div class="bg-white/90 rounded-2xl p-3 border border-defem-lilac/80 shadow-card">
-          <span class="block text-xl sm:text-2xl font-bold text-defem-primary" id="stat-total-events">74</span>
-          <span class="text-[11px] sm:text-xs font-medium text-defem-muted">Atividades 2027</span>
+      <!-- Indicadores Compactos -->
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <div class="bg-white/90 border border-defem-lilac/80 rounded-2xl px-5 py-2.5 shadow-sm min-w-[125px]">
+          <span class="block text-xl font-bold text-defem-primary leading-none">77</span>
+          <span class="text-[11px] font-medium text-defem-muted mt-1 block">Atividades 2027</span>
         </div>
-        <div class="bg-white/90 rounded-2xl p-3 border border-defem-lilac/80 shadow-card">
-          <span class="block text-xl sm:text-2xl font-bold text-defem-secondary">14</span>
-          <span class="text-[11px] sm:text-xs font-medium text-defem-muted">Líderes na Diretoria</span>
+        <div class="bg-white/90 border border-defem-lilac/80 rounded-2xl px-5 py-2.5 shadow-sm min-w-[125px]">
+          <span class="block text-xl font-bold text-defem-primary leading-none">14</span>
+          <span class="text-[11px] font-medium text-defem-muted mt-1 block">Líderes na Diretoria</span>
         </div>
-        <div class="bg-white/90 rounded-2xl p-3 border border-defem-lilac/80 shadow-card">
-          <span class="block text-xl sm:text-2xl font-bold text-amber-600" id="stat-tbd-events">9</span>
-          <span class="text-[11px] sm:text-xs font-medium text-defem-muted">Datas a Definir</span>
+        <div class="bg-white/90 border border-defem-lilac/80 rounded-2xl px-5 py-2.5 shadow-sm min-w-[125px]">
+          <span class="block text-xl font-bold text-amber-600 leading-none">9</span>
+          <span class="text-[11px] font-medium text-defem-muted mt-1 block">Datas a Definir</span>
         </div>
       </div>
     </div>
   </section>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
-
-    <!-- ===================================================================== -->
-    <!-- SEÇÃO 1: CALENDÁRIO DE ATIVIDADES 2027                                -->
-    <!-- ===================================================================== -->
-    <section id="calendario" class="scroll-mt-20">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+  <!-- Seção: Calendário de Atividades 2027 -->
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-12">
+    <section id="calendario" class="scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
         <div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-defem-lavender text-defem-primary border border-defem-lilac">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-            Planejamento Anual
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-defem-lavender border border-defem-lilac text-[11px] font-bold tracking-wider uppercase text-defem-primary">
+            📅 AGENDA 2027
           </span>
-          <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-defem-ink">
-            Calendário de Atividades 2027
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-defem-text mt-1">
+            Calendário de Atividades
           </h2>
-          <p class="text-sm text-defem-muted mt-1">
-            Filtre por mês, busque por igreja ou evento e compartilhe diretamente no WhatsApp da diretoria.
+        </div>
+
+        <!-- Busca Compacta -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <input type="text" id="search-events" placeholder="Buscar atividade ou local..." class="pl-3 pr-7 py-1.5 text-xs bg-white border border-defem-lilac rounded-lg focus:outline-none focus:border-defem-primary w-56 sm:w-64">
+            <button id="clear-search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-defem-muted hover:text-defem-primary">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Meses Compacta -->
+      <div id="month-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-4">
+        <button data-month="all" class="month-tab active px-2.5 py-1 rounded-full text-xs font-semibold bg-defem-primary text-white shrink-0 transition-colors">Todos</button>
+        <button data-month="Janeiro" class="month-tab px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-defem-lilac text-defem-muted hover:text-defem-primary shrink-0 transition-colors">Jan</button>
+        <button data-month="Fevereiro" class="month-tab px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-defem-lilac text-defem-muted hover:text-defem-primary shrink-0 transition-colors">Fev</button>
+        <button data-month="Março" class="month-tab px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-defem-lilac text-defem-muted hover:text-defem-primary shrink-0 transition-colors">Mar</button>
+        <button data-month="Abril" class="month-tab px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-defem-lilac text-defem-muted hover:text-defem-primary shrink-0 transition-colors">Abr</button>
+        <button data-month="Maio" class="month-tab px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-defem-lilac text-defem-muted hover:text-defem-primary shrink-0 transition-colors">Mai</button>
+        <button data-month="Junho" class="month-tab px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-defem-lilac text-defem-muted hover:text-defem-primary shrink-0 transition-colors">Jun</button>
+        <button data-month="Julho" class="month-tab px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-defem-lilac text-defem-muted hover:text-defem-primary shrink-0 transition-colors">Jul</button>
+        <button data-month="Agosto" class="month-tab px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-defem-lilac text-defem-muted hover:text-defem-primary shrink-0 transition-colors">Ago</button>
+        <button data-month="Setembro" class="month-tab px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-defem-lilac text-defem-muted hover:text-defem-primary shrink-0 transition-colors">Set</button>
+        <button data-month="Outubro" class="month-tab px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-defem-lilac text-defem-muted hover:text-defem-primary shrink-0 transition-colors">Out</button>
+        <button data-month="Novembro" class="month-tab px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-defem-lilac text-defem-muted hover:text-defem-primary shrink-0 transition-colors">Nov</button>
+        <button data-month="Dezembro" class="month-tab px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-defem-lilac text-defem-muted hover:text-defem-primary shrink-0 transition-colors">Dez</button>
+      </div>
+
+      <!-- Grade Compacta de Meses -->
+      <div id="calendar-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Seção: Aniversariantes da Diretoria (aparece ao selecionar o mês) -->
+    <section id="aniversariantes" class="scroll-mt-16 bg-white rounded-2xl border border-defem-lilac/80 p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-defem-lavender border border-defem-lilac text-[11px] font-bold tracking-wider uppercase text-defem-primary">
+            🎂 CELEBRAÇÃO & CARINHO
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-defem-text mt-1.5">
+            Aniversariantes da Diretoria
+          </h2>
+          <p class="text-xs sm:text-sm text-defem-muted mt-0.5">
+            Selecione um mês para ver quem faz aniversário e copiar uma mensagem pronta de parabéns para o grupo!
           </p>
         </div>
 
-        <!-- Botão de limpar filtros -->
-        <button id="btn-reset-filters" type="button"
-                class="hidden self-start md:self-auto items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-defem-primary bg-defem-lavender hover:bg-defem-lilac transition-colors">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-          Limpar filtros
-        </button>
-      </div>
-
-      <!-- Painel de Controles e Filtros do Calendário -->
-      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-card border border-defem-lilac/80 space-y-4 mb-6">
-        <!-- Linha 1: Busca + Filtro de Categoria -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-          <!-- Busca por palavra-chave -->
-          <div class="md:col-span-7 relative">
-            <label for="calendar-search" class="sr-only">Buscar evento no calendário</label>
-            <svg class="w-5 h-5 text-defem-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-            </svg>
-            <input id="calendar-search" type="search"
-                   placeholder="Buscar evento, igreja ou líder (ex.: Oração, MR, Reunião, PIB, Gracielli)..."
-                   class="w-full pl-11 pr-4 py-3 rounded-2xl bg-defem-surface border border-defem-lilac text-sm text-defem-ink placeholder:text-defem-muted/70 focus:outline-none focus:ring-2 focus:ring-defem-primary/40 focus:border-defem-primary transition-all" />
-          </div>
-
-          <!-- Seletor de Categoria -->
-          <div class="md:col-span-5 relative">
-            <label for="calendar-category" class="sr-only">Filtrar por categoria</label>
-            <select id="calendar-category"
-                    class="w-full px-4 py-3 rounded-2xl bg-defem-surface border border-defem-lilac text-sm font-medium text-defem-ink focus:outline-none focus:ring-2 focus:ring-defem-primary/40 focus:border-defem-primary transition-all cursor-pointer">
-              <option value="ALL">Todas as Categorias</option>
-              <option value="ORACAO">🙏 Tardes e Manhãs de Oração</option>
-              <option value="REUNIAO">📋 Reuniões e Administrativo</option>
-              <option value="CONGRESSO">🏛️ Congressos, Assembleias e Treinamentos</option>
-              <option value="MR_PM">🌱 MR & Pequenos Missionários</option>
-              <option value="ESPECIAL">✨ Datas Especiais e Confraternizações</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Linha 2: Pílulas de Meses (Scroll horizontal suave no celular) -->
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-defem-muted">Filtrar por Mês</span>
-            <span id="calendar-counter" class="text-xs font-semibold text-defem-primary">Mostrando todos os eventos</span>
-          </div>
-          <div id="month-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Meses do ano">
-            <!-- Preenchido via JavaScript -->
-          </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <label for="bday-month-filter" class="text-[11px] font-bold tracking-wider uppercase text-defem-muted">MÊS:</label>
+          <select id="bday-month-filter" class="text-xs bg-white border border-defem-lilac rounded-full px-3.5 py-2 font-semibold text-defem-text focus:outline-none focus:border-defem-primary shadow-sm cursor-pointer">
+            <!-- Preenchido via JS com contagem de cada mês -->
+          </select>
         </div>
       </div>
 
-      <!-- Lista Agrupada de Eventos 2027 -->
-      <div id="calendar-container" class="space-y-8">
-        <!-- Preenchido via JavaScript -->
-      </div>
+      <div class="border-t border-defem-lilac/50 my-4"></div>
 
-      <!-- Estado Vazio de Busca -->
-      <div id="calendar-empty" class="hidden bg-white rounded-3xl p-10 text-center border border-defem-lilac shadow-card">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-defem-lavender text-defem-primary flex items-center justify-center mb-3">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        </div>
-        <h3 class="font-serif text-2xl font-bold text-defem-ink">Nenhuma atividade encontrada</h3>
-        <p class="text-sm text-defem-muted mt-1 max-w-md mx-auto">
-          Não encontramos eventos com os filtros selecionados. Tente outro termo ou visualize todos os meses.
-        </p>
-        <button type="button" onclick="resetCalendarFilters()"
-                class="mt-4 px-5 py-2.5 rounded-xl bg-defem-primary text-white text-sm font-semibold hover:bg-defem-deep transition-colors">
-          Mostrar todo o calendário 2027
-        </button>
-      </div>
+      <div id="birthdays-list"></div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- PAINEL DE ANIVERSARIANTES DA DIRETORIA                                -->
-    <!-- ===================================================================== -->
-    <section id="aniversariantes" class="scroll-mt-20">
-      <div class="bg-gradient-to-br from-white via-defem-lavender/70 to-defem-lilac/50 rounded-3xl p-5 sm:p-8 border border-defem-lilac shadow-soft">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-defem-lilac/80">
-          <div>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-defem-primary border border-defem-lilac shadow-xs">
-              🎂 Celebração & Carinho
-            </span>
-            <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-defem-ink">
-              Aniversariantes da Diretoria
-            </h2>
-            <p class="text-sm text-defem-muted mt-1">
-              Selecione um mês para ver quem faz aniversário e copiar uma mensagem pronta de parabéns para o grupo!
-            </p>
-          </div>
-
-          <!-- Seletor de Mês dos Aniversariantes -->
-          <div class="flex items-center gap-2 self-start lg:self-auto">
-            <label for="bday-month-select" class="text-xs font-bold uppercase tracking-wider text-defem-muted whitespace-nowrap">
-              Mês:
-            </label>
-            <select id="bday-month-select"
-                    class="px-4 py-2.5 rounded-2xl bg-white border border-defem-lilac text-sm font-semibold text-defem-ink shadow-xs focus:outline-none focus:ring-2 focus:ring-defem-primary/40 cursor-pointer">
-              <!-- Preenchido via JavaScript -->
-            </select>
-          </div>
-        </div>
-
-        <!-- Grade de Aniversariantes do Mês Selecionado -->
-        <div id="birthdays-grid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <!-- Preenchido via JavaScript -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- SEÇÃO 2: COMPOSIÇÃO DA DIRETORIA DEFEM REAL                           -->
-    <!-- ===================================================================== -->
-    <section id="diretoria" class="scroll-mt-20">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <!-- Seção: Composição da Diretoria DEFEM Real -->
+    <section id="diretoria" class="scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
         <div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-defem-lavender text-defem-primary border border-defem-lilac">
-            👑 Liderança 2027
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-defem-lavender border border-defem-lilac text-[11px] font-bold tracking-wider uppercase text-defem-primary">
+            👑 LIDERANÇA 2027
           </span>
-          <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-defem-ink">
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-defem-text mt-1.5">
             Composição da Diretoria DEFEM Real
           </h2>
-          <p class="text-sm text-defem-muted mt-1">
+          <p class="text-xs sm:text-sm text-defem-muted mt-1">
             Conheça as 14 mulheres que servem na diretoria, seus cargos, igrejas de origem e datas de aniversário.
           </p>
         </div>
+
+        <input type="text" id="search-board" placeholder="Filtrar por nome, cargo ou igreja..." class="px-3 py-1.5 text-xs bg-white border border-defem-lilac rounded-lg focus:outline-none focus:border-defem-primary w-full sm:w-64">
       </div>
 
-      <!-- Barra de Pesquisa e Filtro da Diretoria -->
-      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-defem-lilac/80 mb-6">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-          <div class="md:col-span-7 relative">
-            <label for="board-search" class="sr-only">Buscar integrante da diretoria</label>
-            <svg class="w-5 h-5 text-defem-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-            </svg>
-            <input id="board-search" type="search"
-                   placeholder="Buscar por nome, cargo ou igreja (ex.: Adriana, Triunfante, Tesoureira, MR)..."
-                   class="w-full pl-11 pr-4 py-3 rounded-2xl bg-defem-surface border border-defem-lilac text-sm text-defem-ink placeholder:text-defem-muted/70 focus:outline-none focus:ring-2 focus:ring-defem-primary/40 focus:border-defem-primary transition-all" />
-          </div>
-
-          <div class="md:col-span-5">
-            <label for="board-church-filter" class="sr-only">Filtrar por igreja</label>
-            <select id="board-church-filter"
-                    class="w-full px-4 py-3 rounded-2xl bg-defem-surface border border-defem-lilac text-sm font-medium text-defem-ink focus:outline-none focus:ring-2 focus:ring-defem-primary/40 focus:border-defem-primary transition-all cursor-pointer">
-              <option value="ALL">Todas as Igrejas</option>
-              <!-- Preenchido dinamicamente via JavaScript -->
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- Cards das 14 Integrantes -->
-      <div id="board-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        <!-- Preenchido via JavaScript -->
-      </div>
-
-      <!-- Estado Vazio da Diretoria -->
-      <div id="board-empty" class="hidden bg-white rounded-3xl p-8 text-center border border-defem-lilac shadow-card">
-        <p class="font-serif text-2xl font-bold text-defem-ink">Nenhuma integrante encontrada</p>
-        <p class="text-sm text-defem-muted mt-1">Tente limpar a pesquisa ou selecionar outra igreja.</p>
-      </div>
+      <!-- Grade da Diretoria com Quadro para Foto -->
+      <div id="board-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
-
   </main>
 
   <!-- Rodapé -->
-  <footer class="bg-white border-t border-defem-lilac/80 py-10 px-4 sm:px-6 mt-12">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-      <div>
-        <p class="font-serif text-2xl font-bold text-defem-primary">Defem Real</p>
-        <p class="text-xs text-defem-muted mt-0.5">
-          Discípulas Cooperantes. Mulheres Transbordantes. • “Pois nós somos cooperadores de Deus.” 1 Coríntios 3.9
-        </p>
-      </div>
-      <div class="flex items-center gap-3">
-        <a href="#topo" class="px-4 py-2 rounded-xl bg-defem-lavender hover:bg-defem-lilac text-xs font-semibold text-defem-primary transition-colors">
-          Voltar ao topo ↑
-        </a>
-      </div>
+  <footer class="border-t border-defem-lilac/70 bg-white py-6 px-4 mt-10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-defem-muted">
+      <p class="font-semibold text-defem-primary">DEFEM Real • Departamento Feminino</p>
+      <p>“Pois nós somos cooperadores de Deus.” — 1 Coríntios 3.9</p>
     </div>
   </footer>
 
-  <!-- ======================================================================= -->
-  <!-- JAVASCRIPT: DADOS OFICIAIS, FILTROS, INTERATIVIDADE E COMPARTILHAMENTO  -->
-  <!-- ======================================================================= -->
+  <!-- Toast de Feedback -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 bg-defem-text text-white text-xs font-medium px-3.5 py-2 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
   <script>
-    // -------------------------------------------------------------------------
-    // 1. BASE DE DADOS COMPLETA DO CALENDÁRIO DE ATIVIDADES 2027 (74 ATIVIDADES)
-    // -------------------------------------------------------------------------
-    const MONTHS = [
-      { id: 1, name: 'Janeiro', short: 'Jan' },
-      { id: 2, name: 'Fevereiro', short: 'Fev' },
-      { id: 3, name: 'Março', short: 'Mar' },
-      { id: 4, name: 'Abril', short: 'Abr' },
-      { id: 5, name: 'Maio', short: 'Mai' },
-      { id: 6, name: 'Junho', short: 'Jun' },
-      { id: 7, name: 'Julho', short: 'Jul' },
-      { id: 8, name: 'Agosto', short: 'Ago' },
-      { id: 9, name: 'Setembro', short: 'Set' },
-      { id: 10, name: 'Outubro', short: 'Out' },
-      { id: 11, name: 'Novembro', short: 'Nov' },
-      { id: 12, name: 'Dezembro', short: 'Dez' },
-    ];
-
-    const CATEGORY_META = {
-      ORACAO: {
-        label: 'Oração',
-        badgeClass: 'bg-purple-100 text-purple-800 border-purple-200',
-        dotClass: 'bg-purple-500'
-      },
-      REUNIAO: {
-        label: 'Reunião / Admin',
-        badgeClass: 'bg-indigo-100 text-indigo-800 border-indigo-200',
-        dotClass: 'bg-indigo-500'
-      },
-      CONGRESSO: {
-        label: 'Congresso / Assembleia',
-        badgeClass: 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200',
-        dotClass: 'bg-fuchsia-500'
-      },
-      MR_PM: {
-        label: 'MR & Pequenos Missionários',
-        badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-        dotClass: 'bg-emerald-500'
-      },
-      ESPECIAL: {
-        label: 'Data Especial / Confraternização',
-        badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
-        dotClass: 'bg-amber-500'
-      }
-    };
-
-    const EVENTS_2027 = [
+    // Dados do Calendário 2027 (feriados e datas comemorativas no mesmo padrão visual dos demais eventos)
+    const calendarEvents = [
       // JANEIRO
-      { month: 1, dateDisplay: 'Data a definir', isTBD: true, title: 'Encontro de Líderes Pequenos Missionários do DEFEM REAL (Líder Gracielli)', category: 'MR_PM' },
-      { month: 1, dateDisplay: '07/01', isTBD: false, title: 'Tarde de Oração DEFEM REAL - PIB Nova Sepetiba', category: 'ORACAO' },
-      { month: 1, dateDisplay: '08 a 11/01', isTBD: false, title: '51° Acampamento MR Carioca', category: 'MR_PM' },
-      { month: 1, dateDisplay: '14/01', isTBD: false, title: 'Reunião Administrativa DEFEM REAL', category: 'REUNIAO' },
-      { month: 1, dateDisplay: '20/01', isTBD: false, title: 'Assembleia Anual das Mulheres Batistas - Brasília/DF', category: 'CONGRESSO' },
-      { month: 1, dateDisplay: '23/01', isTBD: false, title: 'Aniversário DEFEM REAL', category: 'ESPECIAL' },
-      { month: 1, dateDisplay: '29/01', isTBD: false, title: 'Manhã de Oração Mulheres em Missão Carioca (Virtual)', category: 'ORACAO' },
-      { month: 1, dateDisplay: '30/01', isTBD: false, title: 'Encontro de Coordenadoras MR Carioca', category: 'MR_PM' },
+      { month: 'Janeiro', day: '00', title: 'Encontro de Líderes Pequenos Missionários do DEFEM REAL', location: 'Líder Gracielli', isTbd: true },
+      { month: 'Janeiro', day: '07', title: 'Tarde de Oração DEFEM REAL', location: 'PIB Nova Sepetiba', isTbd: false },
+      { month: 'Janeiro', day: '08 a 11', title: '51º Acampamento MR Carioca', location: '', isTbd: false },
+      { month: 'Janeiro', day: '14', title: 'Reunião Administrativa DEFEM REAL', location: '', isTbd: false },
+      { month: 'Janeiro', day: '20', title: 'Assembleia Anual das Mulheres Batistas', location: 'Brasília/DF', isTbd: false },
+      { month: 'Janeiro', day: '23', title: 'Aniversário DEFEM REAL', location: '', isTbd: false },
+      { month: 'Janeiro', day: '29', title: 'Manhã de Oração Mulheres em Missão Carioca', location: 'Virtual', isTbd: false },
+      { month: 'Janeiro', day: '30', title: 'Encontro de Coordenadoras MR Carioca', location: '', isTbd: false },
 
       // FEVEREIRO
-      { month: 2, dateDisplay: '04/02', isTBD: false, title: 'Tarde de Oração DEFEM REAL - IB Village das Mangueiras', category: 'ORACAO' },
-      { month: 2, dateDisplay: '20/02', isTBD: false, title: '107 Anos MB Carioca (SIB do Méier)', category: 'ESPECIAL' },
-      { month: 2, dateDisplay: '26/02', isTBD: false, title: 'Reunião do Conselho MBCarioca (virtual)', category: 'REUNIAO' },
-      { month: 2, dateDisplay: '27/02', isTBD: false, title: 'Feira Missionária MR REAL', category: 'MR_PM' },
+      { month: 'Fevereiro', day: '04', title: 'Tarde de Oração DEFEM REAL', location: 'IB Village das Mangueiras', isTbd: false },
+      { month: 'Fevereiro', day: '20', title: '107 Anos MB Carioca', location: 'SIB do Méier', isTbd: false },
+      { month: 'Fevereiro', day: '26', title: 'Reunião do Conselho MBCarioca', location: 'Virtual', isTbd: false },
+      { month: 'Fevereiro', day: '27', title: 'Feira Missionária MR REAL', location: '', isTbd: false },
 
       // MARÇO
-      { month: 3, dateDisplay: 'Data a definir', isTBD: true, title: '5º Passeio dos Pequenos Missionários da REDE REAL (Líder Gracielli)', category: 'MR_PM' },
-      { month: 3, dateDisplay: '04/03', isTBD: false, title: 'Tarde de Oração DEFEM REAL - PIB Sepetiba', category: 'ORACAO' },
-      { month: 3, dateDisplay: '13/03', isTBD: false, title: '3º Congresso de MM DEFEM REAL (Líder Cris Léo e Mariangela)', category: 'CONGRESSO' },
-      { month: 3, dateDisplay: '18/03', isTBD: false, title: 'Reunião Administrativa DEFEM REAL', category: 'REUNIAO' },
-      { month: 3, dateDisplay: '20/03', isTBD: false, title: 'Formatura REAL MR CARIOCA', category: 'MR_PM' },
+      { month: 'Março', day: '00', title: '5º Passeio dos Pequenos Missionários da REDE REAL', location: 'Líder Gracielli', isTbd: true },
+      { month: 'Março', day: '04', title: 'Tarde de Oração DEFEM REAL', location: 'PIB Sepetiba', isTbd: false },
+      { month: 'Março', day: '13', title: '3º Congresso de MM DEFEM REAL', location: 'Líder Cris Léo e Mariangela', isTbd: false },
+      { month: 'Março', day: '18', title: 'Reunião Administrativa DEFEM REAL', location: '', isTbd: false },
+      { month: 'Março', day: '20', title: 'Formatura REAL MR CARIOCA', location: '', isTbd: false },
 
       // ABRIL
-      { month: 4, dateDisplay: '01/04', isTBD: false, title: 'Tarde de Oração DEFEM REAL - IB Sagrado Coração', category: 'ORACAO' },
-      { month: 4, dateDisplay: '03/04', isTBD: false, title: 'Picnic MM Jovem Carioca', category: 'ESPECIAL' },
-      { month: 4, dateDisplay: '10/04', isTBD: false, title: 'Treinamento de Orientadoras e Auxiliares MR Real', category: 'CONGRESSO' },
-      { month: 4, dateDisplay: '10/04', isTBD: false, title: 'Reunião do Conselho MBCarioca', category: 'REUNIAO' },
-      { month: 4, dateDisplay: '17/04', isTBD: false, title: 'Treinamento de Pequenos Missionários Carioca', category: 'CONGRESSO' },
+      { month: 'Abril', day: '01', title: 'Tarde de Oração DEFEM REAL', location: 'IB Sagrado Coração', isTbd: false },
+      { month: 'Abril', day: '03', title: 'Picnic MM Jovem Carioca', location: '', isTbd: false },
+      { month: 'Abril', day: '10', title: 'Treinamento de Orientadoras e Auxiliares MR Real', location: '', isTbd: false },
+      { month: 'Abril', day: '10', title: 'Reunião do Conselho MBCarioca', location: '', isTbd: false },
+      { month: 'Abril', day: '17', title: 'Treinamento de Pequenos Missionários Carioca', location: '', isTbd: false },
 
       // MAIO
-      { month: 5, dateDisplay: 'Data a definir', isTBD: true, title: 'MR e ER REAL Intercâmbio', category: 'MR_PM' },
-      { month: 5, dateDisplay: 'Data a definir', isTBD: true, title: 'Encontro no Parque Oeste dos Pequenos Missionários (Líder Gracielli)', category: 'MR_PM' },
-      { month: 5, dateDisplay: '01/05', isTBD: false, title: 'Dia do Trabalhador Lar Batista', category: 'ESPECIAL' },
-      { month: 5, dateDisplay: '06/05', isTBD: false, title: 'Tarde de Oração DEFEM REAL - PIB em Saquassu', category: 'ORACAO' },
-      { month: 5, dateDisplay: '09/05', isTBD: false, title: 'Dia das Mães', category: 'ESPECIAL' },
-      { month: 5, dateDisplay: '20/05', isTBD: false, title: 'Tarde Administrativa DEFEM REAL', category: 'REUNIAO' },
-      { month: 5, dateDisplay: '20 a 22/05', isTBD: false, title: '123º Assembleia Anual da CB Carioca (SIB Rio)', category: 'CONGRESSO' },
-      { month: 5, dateDisplay: '27/05', isTBD: false, title: 'Corpus Christi', category: 'ESPECIAL' },
+      { month: 'Maio', day: '00', title: 'MR e ER REAL Intercâmbio', location: '', isTbd: true },
+      { month: 'Maio', day: '00', title: 'Encontro no Parque Oeste dos Pequenos Missionários', location: 'Líder Gracielli', isTbd: true },
+      { month: 'Maio', day: '01', title: 'Dia do Trabalhador', location: 'Lar Batista', isTbd: false },
+      { month: 'Maio', day: '06', title: 'Tarde de Oração DEFEM REAL', location: 'PIB em Saquassu', isTbd: false },
+      { month: 'Maio', day: '09', title: 'Dia das Mães', location: '', isTbd: false },
+      { month: 'Maio', day: '20', title: 'Tarde Administrativa DEFEM REAL', location: '', isTbd: false },
+      { month: 'Maio', day: '20 a 22', title: '123º Assembleia Anual da CB Carioca', location: 'SIB Rio', isTbd: false },
+      { month: 'Maio', day: '27', title: 'Corpus Christi', location: '', isTbd: false },
 
       // JUNHO
-      { month: 6, dateDisplay: 'Data a definir', isTBD: true, title: 'Intercâmbio MR REAL', category: 'MR_PM' },
-      { month: 6, dateDisplay: '03/06', isTBD: false, title: 'Tarde de Oração DEFEM REAL - PIB Cabuís', category: 'ORACAO' },
-      { month: 6, dateDisplay: '11/06', isTBD: false, title: 'Reunião 3 Conselho MB Carioca', category: 'REUNIAO' },
-      { month: 6, dateDisplay: '23/06', isTBD: false, title: '119 anos Mulheres Batistas (MB)', category: 'ESPECIAL' },
-      { month: 6, dateDisplay: '24 e 25/06', isTBD: false, title: '14º Assembleia da Rede Real - PIB Parque Sueli', category: 'CONGRESSO' },
+      { month: 'Junho', day: '00', title: 'Intercâmbio MR REAL', location: '', isTbd: true },
+      { month: 'Junho', day: '03', title: 'Tarde de Oração DEFEM REAL', location: 'PIB Cabuís', isTbd: false },
+      { month: 'Junho', day: '11', title: 'Reunião 3 Conselho MB Carioca', location: '', isTbd: false },
+      { month: 'Junho', day: '23', title: '119 anos Mulheres Batistas (MB)', location: '', isTbd: false },
+      { month: 'Junho', day: '24 e 25', title: '14ª Assembleia da Rede Real', location: 'PIB Parque Sueli', isTbd: false },
 
       // JULHO
-      { month: 7, dateDisplay: '01/07', isTBD: false, title: 'Tarde de Oração DEFEM REAL - IBJ Sete de Abril', category: 'ORACAO' },
-      { month: 7, dateDisplay: '03/07', isTBD: false, title: 'Pré Congresso MR REAL', category: 'MR_PM' },
-      { month: 7, dateDisplay: '17/07', isTBD: false, title: 'Treinamento 2 Pequenos Missionários Carioca', category: 'CONGRESSO' },
-      { month: 7, dateDisplay: '21 a 28/07', isTBD: false, title: 'Mulheres em Campo Nacional com a WMV of Texas - Rio de Janeiro/RJ', category: 'CONGRESSO' },
-      { month: 7, dateDisplay: '31/07', isTBD: false, title: 'Manhã de Oração Mulheres em Missão Carioca (virtual)', category: 'ORACAO' },
+      { month: 'Julho', day: '01', title: 'Tarde de Oração DEFEM REAL', location: 'IBJ Sete de Abril', isTbd: false },
+      { month: 'Julho', day: '03', title: 'Pré Congresso MR REAL', location: '', isTbd: false },
+      { month: 'Julho', day: '17', title: 'Treinamento 2 Pequenos Missionários Carioca', location: '', isTbd: false },
+      { month: 'Julho', day: '21 a 28', title: 'Mulheres em Campo Nacional com a WMV of Texas', location: 'Rio de Janeiro/RJ', isTbd: false },
+      { month: 'Julho', day: '31', title: 'Manhã de Oração Mulheres em Missão Carioca', location: 'Virtual', isTbd: false },
 
       // AGOSTO
-      { month: 8, dateDisplay: 'Data a definir', isTBD: true, title: 'Comemoração dos 125 anos dos Pequenos Missionários da REAL (Líder Gracielli)', category: 'MR_PM' },
-      { month: 8, dateDisplay: '02/08', isTBD: false, title: '125 anos dos Pequenos Missionários', category: 'ESPECIAL' },
-      { month: 8, dateDisplay: '04/08', isTBD: false, title: '134 anos Mulheres em Missão', category: 'ESPECIAL' },
-      { month: 8, dateDisplay: '05/08', isTBD: false, title: 'Tarde de Oração do DEFEM REAL - Manancial de Vidas (Sta. Cruz)', category: 'ORACAO' },
-      { month: 8, dateDisplay: '07/08', isTBD: false, title: 'Reunião 4 Conselho MB Carioca', category: 'REUNIAO' },
-      { month: 8, dateDisplay: '08/08', isTBD: false, title: 'Dia dos Pais', category: 'ESPECIAL' },
-      { month: 8, dateDisplay: '14/08', isTBD: false, title: '73 Anos da Casa da Amizade', category: 'ESPECIAL' },
-      { month: 8, dateDisplay: '21/08', isTBD: false, title: 'Congresso MM Carioca', category: 'CONGRESSO' },
-      { month: 8, dateDisplay: '28/08', isTBD: false, title: 'Prova do Congresso MR Carioca', category: 'MR_PM' },
+      { month: 'Agosto', day: '00', title: 'Comemoração dos 125 anos dos Pequenos Missionários da REAL', location: 'Líder Gracielli', isTbd: true },
+      { month: 'Agosto', day: '02', title: '125 anos dos Pequenos Missionários', location: '', isTbd: false },
+      { month: 'Agosto', day: '04', title: '134 anos Mulheres em Missão', location: '', isTbd: false },
+      { month: 'Agosto', day: '05', title: 'Tarde de Oração do DEFEM REAL', location: 'Manancial de Vidas (Sta. Cruz)', isTbd: false },
+      { month: 'Agosto', day: '07', title: 'Reunião 4 Conselho MB Carioca', location: '', isTbd: false },
+      { month: 'Agosto', day: '08', title: 'Dia dos Pais', location: '', isTbd: false },
+      { month: 'Agosto', day: '14', title: '73 Anos da Casa da Amizade', location: '', isTbd: false },
+      { month: 'Agosto', day: '21', title: 'Congresso MM Carioca', location: '', isTbd: false },
+      { month: 'Agosto', day: '28', title: 'Prova do Congresso MR Carioca', location: '', isTbd: false },
 
       // SETEMBRO
-      { month: 9, dateDisplay: 'Data a definir', isTBD: true, title: 'Tarde Alegre Pequenos Missionários da REAL (Líder Gracielli)', category: 'MR_PM' },
-      { month: 9, dateDisplay: '02/09', isTBD: false, title: 'Tarde de Oração DEFEM REAL - IB Triunfante', category: 'ORACAO' },
-      { month: 9, dateDisplay: '07/09', isTBD: false, title: 'Independência do Brasil', category: 'ESPECIAL' },
-      { month: 9, dateDisplay: '16/09', isTBD: false, title: 'Reunião Administrativa - DEFEM REAL', category: 'REUNIAO' },
-      { month: 9, dateDisplay: '18/09', isTBD: false, title: '51º Congresso MR Carioca', category: 'CONGRESSO' },
+      { month: 'Setembro', day: '00', title: 'Tarde Alegre Pequenos Missionários da REAL', location: 'Líder Gracielli', isTbd: true },
+      { month: 'Setembro', day: '02', title: 'Tarde de Oração DEFEM REAL', location: 'IB Triunfante', isTbd: false },
+      { month: 'Setembro', day: '07', title: 'Independência do Brasil', location: '', isTbd: false },
+      { month: 'Setembro', day: '16', title: 'Reunião Administrativa DEFEM REAL', location: '', isTbd: false },
+      { month: 'Setembro', day: '18', title: '51º Congresso MR Carioca', location: '', isTbd: false },
 
       // OUTUBRO
-      { month: 10, dateDisplay: 'Ao longo do mês', isTBD: true, title: 'MR vai para rua', category: 'MR_PM' },
-      { month: 10, dateDisplay: '01/10', isTBD: false, title: 'Reunião 5 Conselho MB Carioca', category: 'REUNIAO' },
-      { month: 10, dateDisplay: '07/10', isTBD: false, title: 'Tarde de Oração DEFEM REAL - IB Fé', category: 'ORACAO' },
-      { month: 10, dateDisplay: '12/10', isTBD: false, title: 'Dia Nacional da Evangelização / Caminhada Evangelística REDE REAL - PIB Sepetiba', category: 'ESPECIAL' },
-      { month: 10, dateDisplay: '15/10', isTBD: false, title: 'Dia do Professor', category: 'ESPECIAL' },
-      { month: 10, dateDisplay: '16/10', isTBD: false, title: 'Caminhada Evangelística Outubro Rosa MB Carioca', category: 'ESPECIAL' },
-      { month: 10, dateDisplay: '17/10', isTBD: false, title: 'Dia do Comércio', category: 'ESPECIAL' },
-      { month: 10, dateDisplay: '23/10', isTBD: false, title: 'Sábado Cine Outubro Rosa', category: 'ESPECIAL' },
-      { month: 10, dateDisplay: '28/10', isTBD: false, title: 'Dia do Servidor Público', category: 'ESPECIAL' },
-      { month: 10, dateDisplay: '30/10', isTBD: false, title: '97° Assembleia Geral MB Carioca (SIB Rio)', category: 'CONGRESSO' },
+      { month: 'Outubro', day: 'Mês', title: 'Ao longo do mês MR vai para rua', location: '', isTbd: false },
+      { month: 'Outubro', day: '01', title: 'Reunião 5 Conselho MB Carioca', location: '', isTbd: false },
+      { month: 'Outubro', day: '07', title: 'Tarde de Oração DEFEM REAL', location: 'IB Fé', isTbd: false },
+      { month: 'Outubro', day: '12', title: 'Dia Nacional da Evangelização / Caminhada Evangelística REDE REAL', location: 'PIB Sepetiba', isTbd: false },
+      { month: 'Outubro', day: '15', title: 'Dia do Professor', location: '', isTbd: false },
+      { month: 'Outubro', day: '16', title: 'Caminhada Evangelística Outubro Rosa MB Carioca', location: '', isTbd: false },
+      { month: 'Outubro', day: '17', title: 'Dia do Comércio', location: '', isTbd: false },
+      { month: 'Outubro', day: '23', title: 'Sábado Cine Outubro Rosa', location: '', isTbd: false },
+      { month: 'Outubro', day: '28', title: 'Dia do Servidor Público', location: '', isTbd: false },
+      { month: 'Outubro', day: '30', title: '97ª Assembleia Geral MB Carioca', location: 'SIB Rio', isTbd: false },
 
       // NOVEMBRO
-      { month: 11, dateDisplay: 'Data a definir', isTBD: true, title: 'Acampamento DEFEM REAL', category: 'ESPECIAL' },
-      { month: 11, dateDisplay: '01/11', isTBD: false, title: 'Dia Batista de Oração Mundial', category: 'ORACAO' },
-      { month: 11, dateDisplay: '02/11', isTBD: false, title: 'Finados', category: 'ESPECIAL' },
-      { month: 11, dateDisplay: '04/11', isTBD: false, title: 'Tarde de Oração - PIB Três Pontes', category: 'ORACAO' },
-      { month: 11, dateDisplay: '09/11', isTBD: false, title: 'Dia Nacional das MR', category: 'MR_PM' },
-      { month: 11, dateDisplay: '15/11', isTBD: false, title: 'Proclamação da República', category: 'ESPECIAL' },
-      { month: 11, dateDisplay: '20/11', isTBD: false, title: 'Consciência Negra', category: 'ESPECIAL' },
+      { month: 'Novembro', day: '00', title: 'Acampamento DEFEM REAL', location: '', isTbd: true },
+      { month: 'Novembro', day: '01', title: 'Dia Batista de Oração Mundial', location: '', isTbd: false },
+      { month: 'Novembro', day: '02', title: 'Finados', location: '', isTbd: false },
+      { month: 'Novembro', day: '04', title: 'Tarde de Oração', location: 'PIB Três Pontes', isTbd: false },
+      { month: 'Novembro', day: '09', title: 'Dia Nacional das MR', location: '', isTbd: false },
+      { month: 'Novembro', day: '15', title: 'Proclamação da República', location: '', isTbd: false },
+      { month: 'Novembro', day: '20', title: 'Consciência Negra', location: '', isTbd: false },
 
       // DEZEMBRO
-      { month: 12, dateDisplay: '02/12', isTBD: false, title: 'Tarde de Oração DEFEM REAL - Cristolândia Feminina em Guaratiba', category: 'ORACAO' },
-      { month: 12, dateDisplay: '03/12', isTBD: false, title: 'Confraternização do Conselho MB Carioca', category: 'ESPECIAL' },
-      { month: 12, dateDisplay: '03 a 05/12', isTBD: false, title: 'Acampamento, Confraternização, MR REAL', category: 'MR_PM' },
-      { month: 12, dateDisplay: '11/12', isTBD: false, title: 'Sábado Confraternização DEFEM REAL', category: 'ESPECIAL' },
-      { month: 12, dateDisplay: '25/12', isTBD: false, title: 'Natal', category: 'ESPECIAL' },
-      { month: 12, dateDisplay: '31/12', isTBD: false, title: 'Ano Novo', category: 'ESPECIAL' },
+      { month: 'Dezembro', day: '02', title: 'Tarde de Oração DEFEM REAL', location: 'Cristolândia Feminina em Guaratiba', isTbd: false },
+      { month: 'Dezembro', day: '03', title: 'Confraternização do Conselho MB Carioca', location: '', isTbd: false },
+      { month: 'Dezembro', day: '03 a 05', title: 'Acampamento e Confraternização MR REAL', location: '', isTbd: false },
+      { month: 'Dezembro', day: '11', title: 'Sábado Confraternização DEFEM REAL', location: '', isTbd: false },
+      { month: 'Dezembro', day: '25', title: 'Natal', location: '', isTbd: false },
+      { month: 'Dezembro', day: '31', title: 'Ano Novo', location: '', isTbd: false },
     ];
 
-    // -------------------------------------------------------------------------
-    // 2. BASE DE DADOS EXATA DAS 14 INTEGRANTES DA DIRETORIA DEFEM REAL
-    // -------------------------------------------------------------------------
-    const BOARD_MEMBERS = [
-      { id: 1, name: 'Adriana de Souza Mello', role: 'Presidente', birthDisplay: '26/05/1973', birthMonth: 5, birthDay: 26, church: 'Triunfante', tier: 'presidencia' },
-      { id: 2, name: 'Simone A. da Silva Souza', role: 'Vice-Presidente', birthDisplay: '25/09/1972', birthMonth: 9, birthDay: 25, church: 'Manancial de Vidas', tier: 'presidencia' },
-      { id: 3, name: 'Andrea A. de Souza Lima', role: '1ª Secretária', birthDisplay: '29/09/1970', birthMonth: 9, birthDay: 29, church: 'Triunfante', tier: 'secretaria' },
-      { id: 4, name: 'Maria do Socorro S. F. Coelho', role: '2ª Secretária', birthDisplay: '01/01', birthMonth: 1, birthDay: 1, church: 'PIB Nova Sepetiba', tier: 'secretaria' },
-      { id: 5, name: 'Ivalnete Maciel do Carmo', role: '1ª Tesoureira', birthDisplay: '23/11', birthMonth: 11, birthDay: 23, church: 'Jardim Sete de Abril', tier: 'tesouraria' },
-      { id: 6, name: 'Rosangela Nascimento da Silva', role: '2ª Tesoureira', birthDisplay: '07/06/1954', birthMonth: 6, birthDay: 7, church: 'Batista Oasis', tier: 'tesouraria' },
-      { id: 7, name: 'Thalita da Silva Souza Correa', role: 'Diretora de Música', birthDisplay: '25/02/1996', birthMonth: 2, birthDay: 25, church: 'Manancial de Vidas', tier: 'lideranca' },
-      { id: 8, name: 'Cristiane Ferreira Leocadio', role: 'Líder MM', birthDisplay: '02/09', birthMonth: 9, birthDay: 2, church: 'Batista da Fé', tier: 'lideranca' },
-      { id: 9, name: 'Mariangela Santana', role: 'Líder MM', birthDisplay: '02/08/1956', birthMonth: 8, birthDay: 2, church: 'Batista Oasis', tier: 'lideranca' },
-      { id: 10, name: 'Miriam Gonçalves Cordeiro', role: 'Líder de MR', birthDisplay: '08/01/1959', birthMonth: 1, birthDay: 8, church: 'Jardim Sete de Abril', tier: 'lideranca' },
-      { id: 11, name: 'Hellen Seabra de Oliveira', role: 'Líder MR', birthDisplay: '10/06/1980', birthMonth: 6, birthDay: 10, church: 'PIB de Cosmos', tier: 'lideranca' },
-      { id: 12, name: 'Gracielli Pereira dos Santos', role: 'Líder Pequenos Missionários', birthDisplay: '27/11', birthMonth: 11, birthDay: 27, church: 'PIB de Cosmos', tier: 'lideranca' },
-      { id: 13, name: 'Marlly de Souza Gonçalves Matta', role: 'Relações Públicas', birthDisplay: '08/04/1953', birthMonth: 4, birthDay: 8, church: 'Manguariba', tier: 'apoio' },
-      { id: 14, name: 'Deisimar Cardia Rosa Coutinho', role: 'Assistente Social', birthDisplay: '02/01', birthMonth: 1, birthDay: 2, church: 'Minehah', tier: 'apoio' },
+    // Composição da Diretoria (com foto opcional; quem não tiver foto mostra apenas as iniciais)
+    const boardMembers = [
+      { name: 'Adriana de Souza Mello', role: 'Presidente', birth: '26/05/1973', church: 'Batista Triunfante', photo: 'fotos/adriana.jpg' },
+      { name: 'Simone A. da Silva Souza', role: 'Vice-Presidente', birth: '25/09/1972', church: 'Manancial de Vidas', photo: 'fotos/simone.jpg' },
+      { name: 'Andrea A. de Souza Lima', role: '1ª Secretária', birth: '29/09/1970', church: 'Batista Triunfante', photo: 'fotos/andrea.jpg' },
+      { name: 'Maria do Socorro S. F. Coelho', role: '2ª Secretária', birth: '01/01', church: 'PIB Nova Sepetiba', photo: 'fotos/maria-socorro.jpg' },
+      { name: 'Ivalnete Maciel do Carmo', role: '1ª Tesoureira', birth: '23/11', church: 'Jardim Sete de Abril', photo: 'fotos/ivalnete.jpg' },
+      { name: 'Rosangela Nascimento da Silva', role: '2ª Tesoureira', birth: '07/06/1954', church: 'Batista Oasis', photo: 'fotos/rosangela.jpg' },
+      { name: 'Thalita da Silva Souza Correa', role: 'Diretora de Música', birth: '25/02/1996', church: 'Manancial de Vidas', photo: 'fotos/thalita.jpg' },
+      { name: 'Cristiane Ferreira Leocadio', role: 'Líder MM', birth: '02/09', church: 'Batista da Fé', photo: 'fotos/cristiane.jpg' },
+      { name: 'Mariangela Santana', role: 'Líder MM', birth: '02/08/1956', church: 'Batista Oasis', photo: 'fotos/mariangela.jpg' },
+      { name: 'Miriam Gonçalves Cordeiro', role: 'Líder de MR', birth: '08/01/1959', church: 'Jardim Sete de Abril', photo: 'fotos/miriam.jpg' },
+      { name: 'Hellen Seabra de Oliveira', role: 'Líder MR', birth: '10/06/1980', church: 'PIB de Cosmos', photo: 'fotos/hellen.jpg' },
+      { name: 'Gracielli Pereira dos Santos', role: 'Líder Pequenos Missionários', birth: '27/11', church: 'PIB de Cosmos', photo: 'fotos/gracielli.jpg' },
+      { name: 'Marlly de Souza Gonçalves Matta', role: 'Relações Públicas', birth: '08/04/1953', church: 'Manguariba', photo: 'fotos/marlly.jpg' },
+      { name: 'Deisimar Cardia Rosa Coutinho', role: 'Assistente Social', birth: '02/01', church: 'Minehah', photo: 'fotos/deisimar.jpg' }
     ];
 
-    // -------------------------------------------------------------------------
-    // 3. ESTADO DA APLICAÇÃO
-    // -------------------------------------------------------------------------
-    const state = {
-      selectedMonth: 'ALL',
-      searchQuery: '',
-      selectedCategory: 'ALL',
-      bdayMonth: new Date().getMonth() + 1, // Inicia no mês atual do dispositivo
-      boardSearch: '',
-      boardChurch: 'ALL',
-    };
+    const monthsOrder = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+    const monthNumbers = [
+      { code: '01', name: 'Janeiro' },
+      { code: '02', name: 'Fevereiro' },
+      { code: '03', name: 'Março' },
+      { code: '04', name: 'Abril' },
+      { code: '05', name: 'Maio' },
+      { code: '06', name: 'Junho' },
+      { code: '07', name: 'Julho' },
+      { code: '08', name: 'Agosto' },
+      { code: '09', name: 'Setembro' },
+      { code: '10', name: 'Outubro' },
+      { code: '11', name: 'Novembro' },
+      { code: '12', name: 'Dezembro' }
+    ];
+    let selectedMonth = 'all';
 
-    // -------------------------------------------------------------------------
-    // 4. UTILITÁRIOS (CLIPBOARD COMPATÍVEL COM IFRAME + TOAST + INICIAIS)
-    // -------------------------------------------------------------------------
-    let toastTimer = null;
-    function showToast(message) {
+    function showToast(msg) {
       const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toast-message');
-      toastMsg.textContent = message;
-      toast.classList.remove('opacity-0', 'translate-y-4');
-      toast.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', 'translate-y-4');
-      }, 2600);
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2200);
     }
 
-    function copyTextToClipboard(text, buttonEl, successToast = 'Copiado para colar no WhatsApp!') {
+    function copyToClipboard(text) {
       try {
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'fixed';
-        textarea.style.left = '-9999px';
-        document.body.appendChild(textarea);
-        textarea.select();
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
         document.execCommand('copy');
-        document.body.removeChild(textarea);
+        document.body.removeChild(ta);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
 
-        showToast(successToast);
+    function copyEventText(btnEl, month, day, title, location) {
+      const dateStr = day === '00'
+        ? `Data a definir (${month}/2027)`
+        : day === 'Mês'
+          ? `Ao longo de ${month}/2027`
+          : `${day} de ${month}/2027`;
+      const locStr = location ? ` (${location})` : '';
+      const text = `🌸 *DEFEM Real — Calendário 2027*\n📅 *Data:* ${dateStr}\n📌 *Atividade:* ${title}${locStr}\n\n_"Pois nós somos cooperadores de Deus." (1 Co 3.9)_`;
+      copyToClipboard(text);
+      showToast('Atividade copiada para o WhatsApp!');
 
-        if (buttonEl) {
-          const originalHTML = buttonEl.innerHTML;
-          buttonEl.innerHTML = `
-            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
-            <span class="text-emerald-700 font-bold">Copiado!</span>
-          `;
-          buttonEl.classList.add('bg-emerald-50', 'border-emerald-200');
+      if (btnEl) {
+        const copyIcon = btnEl.querySelector('.icon-copy');
+        const checkIcon = btnEl.querySelector('.icon-check');
+        if (copyIcon && checkIcon) {
+          copyIcon.classList.add('hidden');
+          checkIcon.classList.remove('hidden');
+          btnEl.classList.add('text-emerald-600', 'bg-emerald-50', 'border-emerald-200');
           setTimeout(() => {
-            buttonEl.innerHTML = originalHTML;
-            buttonEl.classList.remove('bg-emerald-50', 'border-emerald-200');
-          }, 1800);
+            copyIcon.classList.remove('hidden');
+            checkIcon.classList.add('hidden');
+            btnEl.classList.remove('text-emerald-600', 'bg-emerald-50', 'border-emerald-200');
+          }, 1600);
         }
-      } catch (err) {
-        showToast('Não foi possível copiar automaticamente.');
       }
     }
 
-    function normalizeText(str) {
-      return str
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
+    function copyMonthEvents(btnEl, month) {
+      const items = calendarEvents.filter(ev => ev.month === month);
+      if (!items.length) return;
+
+      const lines = items.map(ev => {
+        const dateLabel = ev.day === '00'
+          ? 'Data a definir'
+          : ev.day === 'Mês'
+            ? 'Durante o mês'
+            : `Dia ${ev.day}`;
+        const locStr = ev.location ? ` (${ev.location})` : '';
+        return `• *${dateLabel}:* ${ev.title}${locStr}`;
+      }).join('\n');
+
+      const text = `🌸 *DEFEM Real — Agenda de ${month}/2027*\n\n${lines}\n\n_"Pois nós somos cooperadores de Deus." (1 Co 3.9)_`;
+      copyToClipboard(text);
+      showToast(`Todos os eventos de ${month} copiados!`);
+
+      if (btnEl) {
+        const origHtml = btnEl.innerHTML;
+        btnEl.innerHTML = '✓ Copiado';
+        btnEl.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+        setTimeout(() => {
+          btnEl.innerHTML = origHtml;
+          btnEl.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+        }, 1600);
+      }
     }
 
-    function getInitials(fullName) {
-      const parts = fullName.trim().split(/\s+/);
-      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
-      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    function copyCongrats(name, role, church) {
+      const firstName = name.split(' ')[0];
+      const text = `🎂🎉 *Parabéns, ${firstName}!*\n\nA diretoria do *DEFEM Real* louva a Deus pela sua vida e pelo seu ministério como *${role}* (${church}). Que o Senhor continue te abençoando e transbordando graça sobre você! 💜🌷\n\n_"Pois nós somos cooperadores de Deus." (1 Coríntios 3.9)_`;
+      copyToClipboard(text);
+      showToast(`Mensagem de parabéns para ${firstName} copiada!`);
     }
 
-    // -------------------------------------------------------------------------
-    // 5. RENDERIZAÇÃO DO CALENDÁRIO 2027
-    // -------------------------------------------------------------------------
-    function renderMonthPills() {
-      const container = document.getElementById('month-pills');
-      const allActive = state.selectedMonth === 'ALL';
-
-      let html = `
-        <button type="button" onclick="setMonthFilter('ALL')"
-          class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            allActive
-              ? 'bg-defem-primary text-white shadow-sm'
-              : 'bg-defem-surface text-defem-muted hover:bg-defem-lavender hover:text-defem-primary border border-defem-lilac/60'
-          }">
-          Todos (12)
-        </button>
-      `;
-
-      MONTHS.forEach(m => {
-        const isActive = state.selectedMonth === m.id;
-        html += `
-          <button type="button" onclick="setMonthFilter(${m.id})"
-            class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              isActive
-                ? 'bg-defem-primary text-white shadow-sm'
-                : 'bg-defem-surface text-defem-muted hover:bg-defem-lavender hover:text-defem-primary border border-defem-lilac/60'
-            }">
-            ${m.name}
-          </button>
-        `;
-      });
-
-      container.innerHTML = html;
-    }
-
-    function setMonthFilter(monthId) {
-      state.selectedMonth = monthId;
-      renderMonthPills();
-      renderCalendar();
-    }
-
-    function resetCalendarFilters() {
-      state.selectedMonth = 'ALL';
-      state.searchQuery = '';
-      state.selectedCategory = 'ALL';
-      document.getElementById('calendar-search').value = '';
-      document.getElementById('calendar-category').value = 'ALL';
-      renderMonthPills();
-      renderCalendar();
-    }
-
-    function shareEventWhatsApp(index, btnEl) {
-      const ev = EVENTS_2027[index];
-      const monthObj = MONTHS.find(m => m.id === ev.month);
-      const dateStr = ev.isTBD ? `${ev.dateDisplay} (${monthObj.name}/2027)` : `${ev.dateDisplay}/2027`;
-      const message = `🌸 *DEFEM Real — Calendário 2027*\n📅 *Data:* ${dateStr}\n📌 *Atividade:* ${ev.title}\n\n_"Pois nós somos cooperadores de Deus." (1 Co 3.9)_`;
-      copyTextToClipboard(message, btnEl, 'Detalhes do evento copiados para o WhatsApp!');
-    }
-
+    // Renderização Compacta do Calendário
     function renderCalendar() {
-      const container = document.getElementById('calendar-container');
-      const emptyEl = document.getElementById('calendar-empty');
-      const counterEl = document.getElementById('calendar-counter');
-      const resetBtn = document.getElementById('btn-reset-filters');
+      const grid = document.getElementById('calendar-grid');
+      const query = document.getElementById('search-events').value.toLowerCase().trim();
 
-      const queryNorm = normalizeText(state.searchQuery.trim());
-      const hasActiveFilters = state.selectedMonth !== 'ALL' || queryNorm !== '' || state.selectedCategory !== 'ALL';
+      const visibleMonths = selectedMonth === 'all' ? monthsOrder : [selectedMonth];
+      let html = '';
 
-      if (hasActiveFilters) {
-        resetBtn.classList.remove('hidden');
-        resetBtn.classList.add('inline-flex');
-      } else {
-        resetBtn.classList.add('hidden');
-        resetBtn.classList.remove('inline-flex');
-      }
-
-      // Filtragem preservando o índice original para compartilhamento exato
-      const filteredWithIndex = EVENTS_2027
-        .map((ev, idx) => ({ ...ev, originalIndex: idx }))
-        .filter(ev => {
-          if (state.selectedMonth !== 'ALL' && ev.month !== state.selectedMonth) return false;
-          if (state.selectedCategory !== 'ALL' && ev.category !== state.selectedCategory) return false;
-          if (queryNorm) {
-            const monthName = normalizeText(MONTHS.find(m => m.id === ev.month).name);
-            const hay = `${normalizeText(ev.title)} ${normalizeText(ev.dateDisplay)} ${monthName}`;
-            if (!hay.includes(queryNorm)) return false;
+      visibleMonths.forEach(month => {
+        const items = calendarEvents.filter(ev => {
+          if (ev.month !== month) return false;
+          if (query) {
+            const matchTitle = ev.title.toLowerCase().includes(query);
+            const matchLoc = ev.location.toLowerCase().includes(query);
+            return matchTitle || matchLoc;
           }
           return true;
         });
 
-      counterEl.textContent = `${filteredWithIndex.length} ${filteredWithIndex.length === 1 ? 'atividade encontrada' : 'atividades encontradas'}`;
+        if (items.length === 0 && (query || selectedMonth !== 'all')) return;
 
-      if (filteredWithIndex.length === 0) {
-        container.innerHTML = '';
-        emptyEl.classList.remove('hidden');
-        return;
-      }
+        const rowsHtml = items.map(ev => {
+          const isRange = ev.day.length > 3;
+          const badgeClass = ev.isTbd
+            ? 'bg-amber-50 text-amber-700 border border-amber-200/80'
+            : 'bg-defem-lavender text-defem-primary';
 
-      emptyEl.classList.add('hidden');
+          const dayLabel = ev.isTbd ? 'A definir' : ev.day;
+          const subLabel = ev.isTbd ? 'DATA' : 'DIA';
 
-      // Agrupar por mês
-      const monthsToRender = state.selectedMonth === 'ALL'
-        ? MONTHS
-        : MONTHS.filter(m => m.id === state.selectedMonth);
+          const safeTitle = ev.title.replace(/'/g, "\\'");
+          const safeLoc = ev.location.replace(/'/g, "\\'");
 
-      let html = '';
-
-      monthsToRender.forEach(monthObj => {
-        const monthEvents = filteredWithIndex.filter(ev => ev.month === monthObj.id);
-        if (monthEvents.length === 0) return;
+          return `
+            <div class="group flex items-center gap-2.5 py-2 border-b border-defem-lilac/40 last:border-b-0 hover:bg-defem-lavender/35 rounded-lg px-1.5 -mx-1.5 transition-colors">
+              <div class="${badgeClass} rounded-lg min-w-[46px] px-1.5 py-1 text-center shrink-0">
+                <span class="block ${isRange || ev.isTbd ? 'text-[10px]' : 'text-xs'} font-bold leading-tight">${dayLabel}</span>
+                <span class="block text-[8px] font-semibold tracking-wider uppercase opacity-75 leading-none mt-0.5">${subLabel}</span>
+              </div>
+              <div class="min-w-0 flex-1 leading-snug">
+                <p class="text-[13px] text-defem-text font-semibold">${ev.title}</p>
+                ${ev.location ? `<p class="text-[11px] text-defem-muted mt-0.5">${ev.location}</p>` : ''}
+              </div>
+              <button type="button"
+                      onclick="copyEventText(this, '${ev.month}', '${ev.day}', '${safeTitle}', '${safeLoc}')"
+                      title="Copiar evento para o WhatsApp"
+                      aria-label="Copiar evento para o WhatsApp"
+                      class="shrink-0 p-1.5 rounded-lg border border-transparent text-defem-muted/70 hover:text-defem-primary hover:bg-white hover:border-defem-lilac transition-colors">
+                <svg class="icon-copy w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="icon-check hidden w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+            </div>
+          `;
+        }).join('');
 
         html += `
-          <div class="animate-fade-up">
-            <!-- Cabeçalho do Mês -->
-            <div class="flex items-center gap-3 mb-3.5">
-              <div class="px-4 py-1.5 rounded-2xl bg-gradient-to-r from-defem-primary to-defem-secondary text-white font-serif text-xl sm:text-2xl font-bold shadow-xs">
-                ${monthObj.name}
-              </div>
-              <span class="text-xs font-semibold text-defem-muted bg-white px-2.5 py-1 rounded-full border border-defem-lilac">
-                ${monthEvents.length} ${monthEvents.length === 1 ? 'evento' : 'eventos'}
-              </span>
-              <div class="h-px flex-1 bg-gradient-to-r from-defem-lilac to-transparent"></div>
+          <article class="bg-white rounded-2xl border border-defem-lilac/80 p-3.5 shadow-sm flex flex-col">
+            <div class="bg-defem-lavender/80 rounded-full py-1 px-3 mb-2 flex items-center justify-between gap-2">
+              <span class="w-14 hidden sm:inline-block"></span>
+              <h3 class="font-serif text-lg font-bold text-defem-primary tracking-wide text-center flex-1">${month}</h3>
+              <button type="button"
+                      onclick="copyMonthEvents(this, '${month}')"
+                      title="Copiar todos os eventos de ${month}"
+                      class="px-2 py-0.5 rounded-full bg-white/90 hover:bg-defem-primary hover:text-white border border-defem-lilac text-[10px] font-semibold text-defem-primary transition-colors shrink-0">
+                Copiar mês
+              </button>
             </div>
-
-            <!-- Lista de Cards do Mês -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-              ${monthEvents.map(ev => {
-                const cat = CATEGORY_META[ev.category];
-                const isTBD = ev.isTBD;
-                return `
-                  <article class="group bg-white rounded-2xl p-4 border ${
-                    isTBD
-                      ? 'border-amber-300/90 bg-gradient-to-br from-amber-50/50 via-white to-white'
-                      : 'border-defem-lilac/80 hover:border-defem-primary/50'
-                  } shadow-card hover:shadow-soft transition-all flex flex-col justify-between gap-3">
-                    <div class="flex items-start gap-3.5">
-                      <!-- Badge de Data -->
-                      <div class="shrink-0 min-w-[84px] px-2.5 py-2 rounded-xl text-center border ${
-                        isTBD
-                          ? 'bg-amber-100/90 text-amber-900 border-amber-300'
-                          : 'bg-defem-lavender text-defem-primary border-defem-lilac'
-                      }">
-                        ${
-                          isTBD
-                            ? `<span class="block text-[10px] font-extrabold uppercase tracking-wider text-amber-700">Atenção</span>
-                               <span class="block text-xs font-bold leading-tight mt-0.5">${ev.dateDisplay}</span>`
-                            : `<span class="block text-sm font-extrabold tracking-tight">${ev.dateDisplay}</span>
-                               <span class="block text-[10px] font-semibold uppercase text-defem-muted">2027</span>`
-                        }
-                      </div>
-
-                      <!-- Conteúdo do Evento -->
-                      <div class="flex-1 min-w-0">
-                        <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${cat.badgeClass}">
-                            <span class="w-1.5 h-1.5 rounded-full ${cat.dotClass}"></span>
-                            ${cat.label}
-                          </span>
-                          ${
-                            isTBD
-                              ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-800 border border-amber-300">
-                                   Data a definir
-                                 </span>`
-                              : ''
-                          }
-                        </div>
-                        <h3 class="text-sm sm:text-[15px] font-semibold text-defem-ink leading-snug">
-                          ${ev.title}
-                        </h3>
-                      </div>
-                    </div>
-
-                    <!-- Rodapé de Ação (Copiar para WhatsApp) -->
-                    <div class="pt-2.5 border-t border-defem-lavender flex items-center justify-end">
-                      <button type="button"
-                              onclick="shareEventWhatsApp(${ev.originalIndex}, this)"
-                              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-defem-primary bg-defem-surface hover:bg-defem-lavender border border-defem-lilac/80 transition-colors cursor-pointer"
-                              title="Copiar detalhes deste evento para colar no WhatsApp">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                          <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                        </svg>
-                        <span>Copiar p/ WhatsApp</span>
-                      </button>
-                    </div>
-                  </article>
-                `;
-              }).join('')}
+            <div class="divide-y divide-transparent">
+              ${rowsHtml || '<p class="text-xs text-defem-muted text-center py-4">Nenhuma atividade encontrada.</p>'}
             </div>
-          </div>
+          </article>
         `;
       });
 
-      container.innerHTML = html;
+      grid.innerHTML = html || '<div class="col-span-full text-center py-8 text-xs text-defem-muted bg-white rounded-2xl border border-defem-lilac">Nenhuma atividade encontrada para essa busca.</div>';
     }
 
-    // -------------------------------------------------------------------------
-    // 6. PAINEL DE ANIVERSARIANTES DA DIRETORIA
-    // -------------------------------------------------------------------------
-    function initBirthdayControls() {
-      const select = document.getElementById('bday-month-select');
-      select.innerHTML = MONTHS.map(m => {
-        const count = BOARD_MEMBERS.filter(b => b.birthMonth === m.id).length;
-        return `<option value="${m.id}" ${m.id === state.bdayMonth ? 'selected' : ''}>
-          ${m.name} (${count})
-        </option>`;
+    // Popula o seletor de meses dos aniversariantes com contagem
+    function populateBirthdaySelect() {
+      const select = document.getElementById('bday-month-filter');
+      const currentMonthCode = String(new Date().getMonth() + 1).padStart(2, '0');
+
+      const optionsHtml = monthNumbers.map(m => {
+        const count = boardMembers.filter(member => member.birth.split('/')[1] === m.code).length;
+        const selected = m.code === currentMonthCode ? 'selected' : '';
+        return `<option value="${m.code}" ${selected}>${m.name} (${count})</option>`;
       }).join('');
 
-      select.addEventListener('change', (e) => {
-        state.bdayMonth = Number(e.target.value);
-        renderBirthdays();
-      });
-
-      // Atualiza badge de aniversariantes do mês atual no menu superior
-      const currentMonthCount = BOARD_MEMBERS.filter(b => b.birthMonth === state.bdayMonth).length;
-      const badge = document.getElementById('nav-bday-badge');
-      badge.textContent = currentMonthCount;
+      select.innerHTML = optionsHtml;
     }
 
-    function copyBirthdayWish(memberId, btnEl) {
-      const m = BOARD_MEMBERS.find(item => item.id === memberId);
-      if (!m) return;
-      const msg = `🎂🌸 *Feliz Aniversário, ${m.name}!* 🌸🎂\n\nA Diretoria do *DEFEM Real* louva a Deus pela sua vida e pelo seu ministério como *${m.role}* (${m.church})!\nQue o Senhor continue transbordando graça, saúde e sabedoria sobre você neste novo ciclo.\n\n_"Pois nós somos cooperadores de Deus." — 1 Coríntios 3.9_ 💜`;
-      copyTextToClipboard(msg, btnEl, `Mensagem de parabéns para ${m.name.split(' ')[0]} copiada!`);
-    }
-
+    // Renderização dos Aniversariantes (aparece apenas o mês selecionado)
     function renderBirthdays() {
-      const grid = document.getElementById('birthdays-grid');
-      const monthObj = MONTHS.find(m => m.id === state.bdayMonth);
-      const list = BOARD_MEMBERS
-        .filter(m => m.birthMonth === state.bdayMonth)
-        .sort((a, b) => a.birthDay - b.birthDay);
+      const container = document.getElementById('birthdays-list');
+      const select = document.getElementById('bday-month-filter');
+      const filterMonth = select.value;
+      const monthObj = monthNumbers.find(m => m.code === filterMonth);
+      const monthName = monthObj ? monthObj.name : '';
 
-      if (list.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white/80 rounded-2xl p-6 text-center border border-defem-lilac">
-            <p class="text-sm font-medium text-defem-muted">
-              Não há aniversariantes da diretoria cadastradas no mês de <strong>${monthObj.name}</strong>.
-            </p>
+      const filtered = [...boardMembers]
+        .map(m => {
+          const parts = m.birth.split('/');
+          return { ...m, dayNum: parseInt(parts[0], 10), monthStr: parts[1], shortDate: `${parts[0]}/${parts[1]}` };
+        })
+        .filter(m => m.monthStr === filterMonth)
+        .sort((a, b) => a.dayNum - b.dayNum);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-defem-lilac/80 bg-defem-lavender/25 py-5 px-4 text-center text-xs sm:text-sm text-defem-muted">
+            Não há aniversariantes da diretoria cadastradas no mês de <strong class="font-semibold text-defem-text">${monthName}</strong>.
           </div>
         `;
         return;
       }
 
-      grid.innerHTML = list.map(m => `
-        <div class="bg-white rounded-2xl p-4 border border-defem-lilac shadow-card flex flex-col justify-between gap-3 animate-fade-up">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-defem-primary to-defem-rose text-white flex flex-col items-center justify-center shrink-0 shadow-xs">
-              <span class="text-[10px] uppercase font-bold leading-none opacity-90">${monthObj.short}</span>
-              <span class="text-lg font-extrabold leading-tight">${String(m.birthDay).padStart(2, '0')}</span>
+      container.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${filtered.map(m => `
+            <div class="flex items-center justify-between gap-3 bg-defem-lavender/50 border border-defem-lilac/80 rounded-2xl p-3.5">
+              <div class="min-w-0">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-white border border-defem-lilac text-[11px] font-bold text-defem-primary mb-1">
+                  Dia ${m.shortDate}
+                </span>
+                <p class="text-sm font-bold text-defem-text truncate">${m.name}</p>
+                <p class="text-xs text-defem-muted truncate">${m.role} • ${m.church}</p>
+              </div>
+              <button onclick="copyCongrats('${m.name.replace(/'/g, "\'")}', '${m.role.replace(/'/g, "\'")}', '${m.church.replace(/'/g, "\'")}')"
+                      class="px-3 py-1.5 rounded-full bg-defem-primary hover:bg-defem-secondary text-white text-[11px] font-semibold shrink-0 transition-colors shadow-sm">
+                Copiar Parabéns
+              </button>
             </div>
-            <div class="min-w-0">
-              <h3 class="text-sm font-bold text-defem-ink truncate" title="${m.name}">${m.name}</h3>
-              <p class="text-xs font-semibold text-defem-primary">${m.role}</p>
-              <p class="text-xs text-defem-muted truncate">Igreja: ${m.church} • Nasc.: ${m.birthDisplay}</p>
-            </div>
-          </div>
-
-          <button type="button" onclick="copyBirthdayWish(${m.id}, this)"
-                  class="w-full py-2 px-3 rounded-xl bg-defem-lavender hover:bg-defem-lilac text-defem-primary text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
-            <span>🎉 Copiar Parabéns p/ WhatsApp</span>
-          </button>
+          `).join('')}
         </div>
-      `).join('');
+      `;
     }
 
-    // -------------------------------------------------------------------------
-    // 7. COMPOSIÇÃO DA DIRETORIA DEFEM REAL (14 INTEGRANTES)
-    // -------------------------------------------------------------------------
-    function getRoleBadgeStyle(tier) {
-      switch (tier) {
-        case 'presidencia':
-          return 'bg-defem-primary text-white border-defem-primary';
-        case 'secretaria':
-          return 'bg-purple-100 text-purple-900 border-purple-200';
-        case 'tesouraria':
-          return 'bg-amber-100 text-amber-900 border-amber-200';
-        case 'lideranca':
-          return 'bg-fuchsia-100 text-fuchsia-900 border-fuchsia-200';
-        default:
-          return 'bg-indigo-100 text-indigo-900 border-indigo-200';
-      }
-    }
-
-    function initBoardControls() {
-      const churchSelect = document.getElementById('board-church-filter');
-      const churches = [...new Set(BOARD_MEMBERS.map(m => m.church))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-
-      churches.forEach(church => {
-        const opt = document.createElement('option');
-        opt.value = church;
-        opt.textContent = `Igreja: ${church}`;
-        churchSelect.appendChild(opt);
-      });
-
-      document.getElementById('board-search').addEventListener('input', (e) => {
-        state.boardSearch = e.target.value;
-        renderBoard();
-      });
-
-      churchSelect.addEventListener('change', (e) => {
-        state.boardChurch = e.target.value;
-        renderBoard();
-      });
-    }
-
+    // Renderização da Diretoria (quem não tem foto mostra apenas as iniciais)
     function renderBoard() {
       const grid = document.getElementById('board-grid');
-      const emptyEl = document.getElementById('board-empty');
-      const queryNorm = normalizeText(state.boardSearch.trim());
+      const query = document.getElementById('search-board').value.toLowerCase().trim();
 
-      const filtered = BOARD_MEMBERS.filter(m => {
-        if (state.boardChurch !== 'ALL' && m.church !== state.boardChurch) return false;
-        if (queryNorm) {
-          const hay = `${normalizeText(m.name)} ${normalizeText(m.role)} ${normalizeText(m.church)} ${m.birthDisplay}`;
-          if (!hay.includes(queryNorm)) return false;
-        }
-        return true;
-      });
+      const filtered = boardMembers.filter(m =>
+        !query ||
+        m.name.toLowerCase().includes(query) ||
+        m.role.toLowerCase().includes(query) ||
+        m.church.toLowerCase().includes(query)
+      );
 
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
-        emptyEl.classList.remove('hidden');
-        return;
-      }
+      grid.innerHTML = filtered.map(m => {
+        const initials = m.name.split(' ').filter(w => w.length > 2).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+        return `
+          <article class="bg-white rounded-2xl border border-defem-lilac/90 p-4 shadow-sm hover:border-defem-primary/50 transition-colors flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <!-- Quadro para Foto da Diretora (exibe apenas iniciais se não houver foto) -->
+                <div class="w-12 h-12 rounded-2xl bg-defem-lavender border border-defem-lilac overflow-hidden flex items-center justify-center shrink-0">
+                  <img src="${m.photo}" alt="Foto de ${m.name}"
+                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                       class="w-full h-full object-cover">
+                  <span style="display:none;" class="w-full h-full items-center justify-center font-serif text-base font-bold text-defem-primary">
+                    ${initials}
+                  </span>
+                </div>
 
-      emptyEl.classList.add('hidden');
-
-      grid.innerHTML = filtered.map(m => `
-        <article class="bg-white rounded-3xl p-5 border border-defem-lilac/90 shadow-card hover:shadow-soft hover:border-defem-primary/50 transition-all flex flex-col justify-between gap-4 animate-fade-up">
-          <div>
-            <!-- Topo do Card: Avatar com Iniciais + Badge de Cargo -->
-            <div class="flex items-start justify-between gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-defem-lavender to-defem-lilac border border-defem-primary/20 text-defem-primary font-serif text-xl font-bold flex items-center justify-center shrink-0">
-                ${getInitials(m.name)}
+                <span class="px-2.5 py-1 rounded-full bg-defem-primary text-white text-[11px] font-semibold tracking-wide text-right leading-tight">
+                  ${m.role}
+                </span>
               </div>
-              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold border ${getRoleBadgeStyle(m.tier)} text-right">
-                ${m.role}
-              </span>
+
+              <h3 class="text-base font-bold text-defem-text mt-3 leading-snug">
+                ${m.name}
+              </h3>
             </div>
 
-            <!-- Nome Completo -->
-            <h3 class="mt-3.5 text-base sm:text-lg font-bold text-defem-ink leading-snug">
-              ${m.name}
-            </h3>
-          </div>
-
-          <!-- Metadados: Igreja e Data de Nascimento -->
-          <div class="pt-3.5 border-t border-defem-lavender space-y-2 text-xs sm:text-sm">
-            <div class="flex items-center gap-2 text-defem-muted">
-              <svg class="w-4 h-4 text-defem-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path d="M12 2v4M10 4h4M6 22V10l6-4 6 4v12M10 22v-6h4v6"/>
-              </svg>
-              <span class="truncate"><strong class="font-semibold text-defem-ink">Igreja:</strong> ${m.church}</span>
+            <div class="mt-3 pt-2.5 border-t border-defem-lilac/50 space-y-1 text-xs">
+              <p class="flex items-center gap-1.5 text-defem-muted">
+                <span class="text-defem-primary">⛪</span>
+                <strong class="font-semibold text-defem-text">Igreja:</strong> ${m.church}
+              </p>
+              <p class="flex items-center gap-1.5 text-defem-muted">
+                <span class="text-pink-500">🎂</span>
+                <strong class="font-semibold text-defem-text">Nascimento:</strong> ${m.birth}
+              </p>
             </div>
-
-            <div class="flex items-center gap-2 text-defem-muted">
-              <svg class="w-4 h-4 text-defem-rose shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v2M12 8v2M17 8v2"/><path d="M7 4h.01M12 4h.01M17 4h.01"/>
-              </svg>
-              <span><strong class="font-semibold text-defem-ink">Nascimento:</strong> ${m.birthDisplay}</span>
-            </div>
-          </div>
-        </article>
-      `).join('');
+          </article>
+        `;
+      }).join('');
     }
 
-    // -------------------------------------------------------------------------
-    // 8. INICIALIZAÇÃO DO PORTAL
-    // -------------------------------------------------------------------------
-    document.addEventListener('DOMContentLoaded', () => {
-      // Atualiza contadores dinâmicos no cabeçalho
-      document.getElementById('stat-total-events').textContent = EVENTS_2027.length;
-      document.getElementById('stat-tbd-events').textContent = EVENTS_2027.filter(e => e.isTBD).length;
-
-      // Listeners do Calendário
-      document.getElementById('calendar-search').addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
+    // Eventos de Interação
+    document.querySelectorAll('.month-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.month-tab').forEach(b => {
+          b.classList.remove('bg-defem-primary', 'text-white');
+          b.classList.add('bg-white', 'border', 'border-defem-lilac', 'text-defem-muted');
+        });
+        btn.classList.remove('bg-white', 'border', 'border-defem-lilac', 'text-defem-muted');
+        btn.classList.add('bg-defem-primary', 'text-white');
+        selectedMonth = btn.dataset.month;
         renderCalendar();
       });
-
-      document.getElementById('calendar-category').addEventListener('change', (e) => {
-        state.selectedCategory = e.target.value;
-        renderCalendar();
-      });
-
-      document.getElementById('btn-reset-filters').addEventListener('click', resetCalendarFilters);
-
-      // Renderiza todas as seções
-      renderMonthPills();
-      renderCalendar();
-      initBirthdayControls();
-      renderBirthdays();
-      initBoardControls();
-      renderBoard();
     });
+
+    const searchInput = document.getElementById('search-events');
+    const clearBtn = document.getElementById('clear-search');
+    searchInput.addEventListener('input', () => {
+      clearBtn.classList.toggle('hidden', !searchInput.value);
+      renderCalendar();
+    });
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      clearBtn.classList.add('hidden');
+      renderCalendar();
+    });
+
+    document.getElementById('bday-month-filter').addEventListener('change', renderBirthdays);
+    document.getElementById('search-board').addEventListener('input', renderBoard);
+
+    // Inicialização
+    populateBirthdaySelect();
+    renderCalendar();
+    renderBirthdays();
+    renderBoard();
   </script>
 </body>
 </html>
